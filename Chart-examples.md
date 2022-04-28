@@ -1,4 +1,3 @@
-## Table of Contents
 - [Dataview Plugin Integration](#dataview-plugin-integration)
     - [Folder Count](#folder-count)
     - [Year Count](#year-count)
