@@ -1,4 +1,3 @@
-# Chart examples
 ## Table of Contents
 - [Dataview Plugin Integration](#dataview-plugin-integration)
     - [Folder Count](#folder-count)
