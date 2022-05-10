@@ -5,6 +5,7 @@
     - [Hour Count](#hour-count)
     - [Date Count](#date-count)
     - [Task Count](#task-count)
+    - [Tag Cloud](#tag-cloud)
 
 ## Dataview Plugin Integration
 
@@ -113,3 +114,35 @@ options:
       autoRotate: true
 ```
 <img width="1177" alt="image" src="https://user-images.githubusercontent.com/150803/165742240-6199a44d-e067-4ea5-9dfa-5e7097904951.png">
+
+#### Tag Cloud
+```chartsview
+#-----------------#
+#- chart type    -#
+#-----------------#
+type: WordCloud
+
+#-----------------#
+#- chart data    -#
+#-----------------#
+data: |
+  dataviewjs:
+  return dv.pages()
+           .flatMap(p => p.file.etags)
+           .groupBy(p => p)
+           .map(p => ({tag: p.key, count: p.rows.length}))
+           .array();
+
+#-----------------#
+#- chart options -#
+#-----------------#
+options:
+  wordField: "tag"
+  weightField: "count"
+  colorField: "count"
+  wordStyle:
+    rotation: 30
+  enableSearchInteraction:
+    operator: tag
+```
+
